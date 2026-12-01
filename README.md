@@ -20,7 +20,7 @@ Foundational exercises completed while following a YouTube computer vision serie
 
 ### 2. Real-Time Blue Object Tracker (`object_detction.ipynb`)
 
-A live webcam tracker tuned to detect and isolate a physical royal-blue object. Frames are converted to HSV to threshold the target color range, cleaned with morphological opening and closing (`MORPH_OPEN` and `MORPH_CLOSE`) to remove background noise and bridge glare gaps, and filtered by contour area to maintain a stable lock on the object.
+A live webcam tracker tuned to detect and isolate a physical royal-blue object. Frames are converted to HSV to threshold the target color range and filtered by contour area to maintain a stable lock on the object.
 
 ### 3. Live Face Anonymizer (`face anonymizer.ipynb`)
 
