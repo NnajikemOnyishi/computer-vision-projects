@@ -1,32 +1,47 @@
-Computer Vision Practice & Mini-Projects
-A collection of hands-on Jupyter notebooks documenting my progress learning classical Computer Vision with OpenCV and real-time neural inference with MediaPipe.
+# Computer Vision Practice & Mini-Projects
 
-Repository Contents
-projectcv1.ipynb
+A collection of hands-on Jupyter notebooks documenting my progression from classical image processing with **OpenCV** to real-time, on-device neural inference with **MediaPipe**. Every script runs locally on CPU with live webcam support.
 
-Core OpenCV fundamentals practiced while following a YouTube computer vision tutorial series. Covers image I/O, color space conversions (BGR, Grayscale, HSV), binary thresholding, contour detection (findContours), bounding boxes, and live webcam capture.
+## Repository Overview
 
-object_detction.ipynb
+| File / Folder | Purpose | Key Techniques |
+| --- | --- | --- |
+| `projectcv1.ipynb` | OpenCV fundamentals & practice exercises | Color spaces (BGR/Gray/HSV), thresholding, contours, webcam I/O |
+| `object_detction.ipynb` | Real-time color-based object tracker | HSV masking, `MORPH_OPEN`/`MORPH_CLOSE`, contour filtering |
+| `face anonymizer.ipynb` | Live webcam face anonymizer | MediaPipe `FaceDetector`, padded bounding boxes, live ROI blur |
+| `blaze_face_short_range.tflite` | Pre-trained face detection model (~230 KB) | Local TensorFlow Lite inference for faces within ~2 meters |
+| `images/` | Sample & test image assets | Reference images used for preprocessing and contour experiments |
 
-Real-time color-based object tracking built to detect and isolate a physical royal-blue item on webcam. Uses HSV range thresholding, morphological operations (MORPH_OPEN and MORPH_CLOSE) to clean background noise, and contour filtering to lock onto the target object.
+## Project Breakdown
 
-face anonymizer.ipynb
+### 1. OpenCV Fundamentals (`projectcv1.ipynb`)
 
-A real-time webcam face anonymizer developed using a mix of my own intuition and AI assistance. Detects any face in the frame, expands the bounding region with configurable padding, and applies an OpenCV blur filter to anonymize faces live.
+Foundational exercises completed while following a YouTube computer vision series. Covers image and video I/O, color space conversions (BGR, Grayscale, HSV), binary thresholding, contour extraction (`cv2.findContours`), bounding box overlays, and live webcam capture.
 
-blaze_face_short_range.tflite
+### 2. Real-Time Blue Object Tracker (`object_detction.ipynb`)
 
-Google MediaPipe's pre-trained short-range BlazeFace model (~230 KB TensorFlow Lite binary). Used locally by face anonymizer.ipynb to detect faces within roughly 2 meters of the camera and return pixel bounding box coordinates in real time without sending video to any external server.
+A live webcam tracker tuned to detect and isolate a physical royal-blue object. Frames are converted to HSV to threshold the target color range, cleaned with morphological opening and closing (`MORPH_OPEN` and `MORPH_CLOSE`) to remove background noise and bridge glare gaps, and filtered by contour area to maintain a stable lock on the object.
 
-images/
+### 3. Live Face Anonymizer (`face anonymizer.ipynb`)
 
-Sample and test images used throughout development—primarily for testing thresholding, edge/contour operations, and preprocessing steps in projectcv1.ipynb.
+Built through independent experimentation and AI-assisted iteration to anonymize any face on a live webcam feed. Uses the `mediapipe.tasks` vision API with the bundled **`blaze_face_short_range.tflite`** model to run inference completely offline—no frames leave the device. Detected bounding boxes are expanded with configurable padding, clamped to frame boundaries, and anonymized in place using an OpenCV blur filter.
 
-Tech Stack
-Python 3
+## Tech Stack
 
-OpenCV (opencv-python / opencv-contrib-python) — image processing, color masking, morphological filtering, blurring, and webcam I/O
+* **Language & Environment:** Python 3, Jupyter Notebook
+* **Computer Vision:** OpenCV (`opencv-python` / `opencv-contrib-python`), MediaPipe (`mediapipe.tasks`)
+* **Supporting Libraries:** NumPy, Pillow
 
-MediaPipe (mediapipe.tasks) — on-device face detection via FaceDetector
+## Running Locally
 
-NumPy & Pillow — array operations and image utilities
+1. **Install dependencies:**
+```bash
+pip install opencv-python mediapipe numpy pillow
+
+```
+
+
+2. **Launch the notebooks:**
+Open any `.ipynb` file in VS Code or Jupyter Notebook. Keep `blaze_face_short_range.tflite` and `images/` in the repository root so all file paths resolve automatically.
+3. **Exit webcam windows cleanly:**
+When running `object_detction.ipynb` or `face anonymizer.ipynb`, press **`q`** while the OpenCV window is focused to release the camera and close the stream.
